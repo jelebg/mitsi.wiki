@@ -1,0 +1,38 @@
+# Rules Definition
+
+mitsi-rules defines a list of rules. 
+These rules will be tested for each column, one at a time, and if it returns "true" then the label will be applied to the column.
+Here is an example : 
+
+    {
+        "rules" : [
+		 { "label":"PK",
+		   "rule": "pkColumn:(column.fullName in primaryKeys.columns)",
+		   "comment":"Primary Key (constraint(s) : ${pkColumn.constraint.name}, column position in PK : ${pkColumn.position})"
+		 },
+		 { "label":"FK", 
+		   "rule": "column.fullName IN foreignKeys.columns",
+		   "comment":"Foreign Key constraint ${foreignKeys.columns[column.fullName].constraint.owner}.${foreignKeys.columns[column.fullName].constraint.name} (column position in FK : #${foreignKeys.columns[column.fullName].position})"
+		 }
+        ]
+    }
+
+To define a rule, you have to set at least two properties : 
+* "label" : the name of the label that will be displayed next to the column.
+* "rule" : the rule that will define wich column. the Syntax used to define the rule is explained in the next chapter. in the given example, the rules can be reworded as "is the full name of the column inside the collection of primary keys ? and by the way, if you find one put it in the variable pkColumn" and "is the full name of the column inside the collection of foreign keys ?"
+
+You can also define two others properties : 
+* "comment" : a text that will be displayed on mouse over. Variables can be inserted in the message, using the notation ${my.variable}
+* "candidateFkToTable" : if the rule is supposed to find missing foreign key that should be created, you can use this property. If a match is found, a relation will be display in the table graph, using a distinctive style (orange color and dotted line)
+
+Once these rules and labels are defined, you will find them in the GUI in two places : 
+* next to the column for which the rule returns true
+* in the filters
+
+# Label Filters
+
+
+
+# Variables
+
+# Rule Syntax
