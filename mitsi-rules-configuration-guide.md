@@ -19,11 +19,11 @@ Here is an example :
 
 To define a rule, you have to set at least two properties : 
 * "label" or "labelWarning" : the name of the label that will be displayed next to the column.
-* "rule" : the rule that will define wich column. the Syntax used to define the rule is explained in the next chapter. in the given example, the rules can be reworded as "is the full name of the column inside the collection of primary keys ? and by the way, if you find one put it in the variable pkColumn" and "is the full name of the column inside the collection of foreign keys ?"
+* "rule" : the condition to define wich column will have the label (the syntax used for the rule is explained in the last chapter). In the given example, the two rules can be reworded as **"is the full name of the column inside the collection of primary keys ? and by the way, if you find one put it in the variable pkColumn"** and **"is the full name of the column inside the collection of foreign keys ?"**
 
 You can also define two others properties : 
 * "comment" : a text that will be displayed on mouse over. Variables can be inserted in the message, using the notation ${my.variable}
-* "candidateFkToTable" : if the rule is supposed to find missing foreign key that should be created, you can use this property. If a match is found, a relation will be display in the table graph, using a distinctive style (orange color and dotted line)
+* "candidateFkToTable" : if the rule is supposed to find missing foreign key that should be created, you can use this property. If a match is found, a relation will be displayed in the graph page, using a distinctive style (orange color and dotted line)
 
 Once these rules and labels are defined, you will find them in the GUI in two places : 
 * next to the column for which the rule returns true
@@ -38,7 +38,7 @@ When the filter is enabled, you can click on it to toggle between 3 states
 2. label filtered inclusively : only the tables with at least one column with the label are displayed
 3. label filtered inclusively : only the tables with no column with the label are displayed
 
-These filters may be used together, to obtain a filter like "display all tables with the two labels L1 and L2, but not the label L3"
+These filters may be combinedtogether, to obtain a filter like "display all tables with the two labels L1 and L2, but not the label L3"
 
 # Variables
 
