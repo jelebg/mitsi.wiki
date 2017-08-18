@@ -18,7 +18,7 @@ Here is an example :
     }
 
 To define a rule, you have to set at least two properties : 
-* "label" : the name of the label that will be displayed next to the column.
+* "label" or "labelWarning" : the name of the label that will be displayed next to the column.
 * "rule" : the rule that will define wich column. the Syntax used to define the rule is explained in the next chapter. in the given example, the rules can be reworded as "is the full name of the column inside the collection of primary keys ? and by the way, if you find one put it in the variable pkColumn" and "is the full name of the column inside the collection of foreign keys ?"
 
 You can also define two others properties : 
@@ -31,7 +31,14 @@ Once these rules and labels are defined, you will find them in the GUI in two pl
 
 # Label Filters
 
+One filter is always displayed for each label. If no column in datasource has the label, then the filter will be white (disabled).
 
+When the filter is enabled, you can click on it to toggle between 3 states
+1. label not filtered : all the table will be displayed, whether it has a column with the label or not
+2. label filtered inclusively : only the tables with at least one column with the label are displayed
+3. label filtered inclusively : only the tables with no column with the label are displayed
+
+These filters may be used together, to obtain a filter like "display all tables with the two labels L1 AND L2, but not the label L3"
 
 # Variables
 
