@@ -68,3 +68,12 @@ Collection can be used inside a rule using "IN", or anywhere to find a single va
 
 # Rule Syntax
 
+A rule is composed of boolean check separated with the operators AND, OR, NOT. ( and ) can be used to change operators precedence.
+The boolean conditions that can be used are the following : 
+* == to check if two variables have the same value, or if a variable match a literral
+* !=
+* LIKE to check if a variable matches a regular expression
+* IN to check if a value is contained in a collection
+* LABELLED to check if a given label has already been applied to a column. Be aware that the rules are applied in the order they are written in the configuration file mitsi-rules.json, so this operator will not work for labels defined after the current rule
+
+
