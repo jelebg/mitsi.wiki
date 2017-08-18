@@ -38,8 +38,33 @@ When the filter is enabled, you can click on it to toggle between 3 states
 2. label filtered inclusively : only the tables with at least one column with the label are displayed
 3. label filtered inclusively : only the tables with no column with the label are displayed
 
-These filters may be used together, to obtain a filter like "display all tables with the two labels L1 AND L2, but not the label L3"
+These filters may be used together, to obtain a filter like "display all tables with the two labels L1 and L2, but not the label L3"
 
 # Variables
 
+At the moment, the following variables are awailable for "rules", "comment" and "candidateFkToTable".
+Keep in mind that custom variables can be defined inside a rule.
+
+* source.name
+* source.provider
+* source.currentSchema
+* table.type
+* table.fullName
+* table.shortName
+* column.fullName
+* column.shortName
+
+# Collections
+
+At the moment, the following collections are awailable for "rules", "comment" and "candidateFkToTable".
+Collection can be used inside a rule using "IN", or anywhere to find a single value using brackets, like that : my.collection[...]
+
+* foreignKeys.columns : each element of the collection is an object {"constraint":..., "position":...}
+* primaryKeys.columns : each element of the collection is an object {"constraint":..., "position":...}
+* uniqueContraints.columns : each element of the collection is an object {"index":..., "position":...}
+* index.columns : each element of the collection is an object {"index":..., "position":...}
+* tables.byShortName : each element of the collection is an object { "shortName", "fullName" }
+* tables.byFullName : each element of the collection is an object { "shortName", "fullName" }
+
 # Rule Syntax
+
