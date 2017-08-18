@@ -68,19 +68,20 @@ Collection can be used inside a rule using "IN", or anywhere to find a single va
 
 # Rule Syntax
 
-A rule is composed of boolean check separated with the operators AND, OR, NOT. ( and ) can be used to change operators precedence.
+A rule is composed of boolean checks separated with the operators : AND, OR, NOT. Parenthesis ( and ) can be used to change operators precedence.
 The boolean conditions that can be used are the following : 
-* == to check if two variables have the same value, or if a variable match a literral
-* !=
-* LIKE to check if a variable matches a regular expression
-* IN to check if a value is contained in a collection
-* LABELLED to check if a given label has already been applied to a column. Be aware that the rules are applied in the order they are written in the configuration file mitsi-rules.json, so this operator will not work for labels defined after the current rule
 
-Moreover, you can define a custom variable inside a rule, with IN and LIKE : 
-* myvar:(column.fullName IN foreignKeys.columns) will store the entry in the collection in the custom variable "myvar"
+* == to check if two variables have the same value, or if a variable matches a literral
+* != is the opposite of ==
+* LIKE to check if a variable matches a regular expression
+* IN to check if a value matches a key in a collection
+* LABELLED to check if a given label has already been applied to a column. Be aware that the rules are applied in the order they are written in the configuration file mitsi-rules.json, so this operator will not work for labels defined after the current rule.
+
+Moreover, you can define a custom variable inside a rule, but only with the operators IN and LIKE : 
+* myvar:(column.fullName IN foreignKeys.columns) will store the collection entry in the collection in the custom variable "myvar"
 * myvar:(column.shortName LIKE '(.*)_FK') will store the groups of the matching regular expression in the variable myvar. In this example, the matching part between parenthesis will be avaiable as "myvar.group1"
 
-This custom variable will be usable inside the "comment" and "candidateFkToTable" properties, and inside the rule itself like that for example : 
+This custom variable will be usable inside the "comment" and "candidateFkToTable" properties, and inside the rule itself, like that for example : 
 
     **prefix**:(column.shortName LIKE '(.*)_FK') AND **prefix**.group1 IN tables.byShortName
 
