@@ -1,7 +1,7 @@
 # Rules Definition
 
 mitsi-rules defines a list of rules. 
-These rules will be tested for each column, one at a time, and if it returns "true" then the label will be applied to the column.
+These rules will be tested for each column (or table, if the scope is set to "table"), one at a time, and if it returns "true" then the label will be applied to the column.
 Here is an example : 
 
     {
@@ -18,11 +18,15 @@ Here is an example :
     }
 
 To define a rule, you have to set at least two properties : 
-* "label" or "labelWarning" : the name of the label that will be displayed next to the column.
+* "label" : the name of the label that will be displayed next to the column.
 * "rule" : the condition to define wich column will have the label (the syntax used for the rule is explained in the last chapter). In the given example, the two rules can be reworded as **"is the full name of the column inside the collection of primary keys ? and by the way, if you find one put it in the variable pkColumn"** and **"is the full name of the column inside the collection of foreign keys ?"**
 
-You can also define two others properties : 
-* "comment" : a text that will be displayed on mouse over. Variables can be inserted in the message, using the notation ${my.variable}
+You can also define other properties : 
+* "labelDisplay" (optional) : name to display, when it is neccessary to display a different name to the user
+* "labelComment" (optional) : comment to display when hovering the filters
+* "comment" (optional) : a text that will be displayed on mouse over. Variables can be inserted in the message, using the notation ${my.variable}
+* "type" : normal (default), warning or diff. Diff labels are only displayed in layers
+* **scope** : column (default) or table
 * "candidateFkToTable" : if the rule is supposed to find missing foreign key that should be created, you can use this property. If a match is found, a relation will be displayed in the graph page, using a distinctive style (orange color and dotted line)
 
 Once these rules and labels are defined, you will find them in the GUI in two places : 
