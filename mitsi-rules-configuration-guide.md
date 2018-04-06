@@ -39,15 +39,15 @@ One filter is always displayed for each label. If no column in datasource has th
 
 When the filter is enabled, you can click on it to toggle between 3 states
 1. label not filtered : all the table will be displayed, whether it has a column with the label or not
-2. label filtered inclusively : only the tables with at least one column with the label are displayed
-3. label filtered inclusively : only the tables with no column with the label are displayed
+2. label included : only the tables with at least one column with the label are displayed
+3. label excluded : only the tables with no column with the label are displayed
 
-These filters may be combinedtogether, to obtain a filter like "display all tables with the two labels L1 and L2, but not the label L3"
+These filters may be combined together, to obtain a filter like "display all tables with the two labels L1 and L2, but not the label L3"
 
 # Variables
 
 At the moment, the following variables are awailable for "rules", "comment" and "candidateFkToTable".
-Keep in mind that custom variables can be defined inside a rule.
+Keep in mind that custom variables can be defined inside a rule, the syntax : myvariable:( expression )
 
 * source.name
 * source.provider
@@ -66,16 +66,16 @@ Collection can be used inside a rule using "IN", or anywhere to find a single va
 * foreignKeys.columns : each element of the collection is an object {"constraint":..., "position":...}
 * primaryKeys.columns : each element of the collection is an object {"constraint":..., "position":...}
 * uniqueContraints.columns : each element of the collection is an object {"index":..., "position":...}
-* index.columns : each element of the collection is an object {"index":..., "position":...}
+* indexes.columns : each element of the collection is an object {"index":..., "position":...}
 * tables.byShortName : each element of the collection is an object { "shortName", "fullName" }
 * tables.byFullName : each element of the collection is an object { "shortName", "fullName" }
 
 # Rule Syntax
 
-A rule is composed of boolean checks separated with the operators : AND, OR, NOT. Parenthesis ( and ) can be used to change operators precedence.
+A rule is composed of boolean checks separated with the operators : AND, OR, NOT. Parenthesis ( and ) can be used to change operators precedence (as usual, in any langage ...).
 The boolean conditions that can be used are the following : 
 
-* == to check if two variables have the same value, or if a variable matches a literral
+* == to check if two variables have the same value, or if a variable matches a literal
 * != is the opposite of ==
 * LIKE to check if a variable matches a regular expression
 * IN to check if a value matches a key in a collection
@@ -83,7 +83,7 @@ The boolean conditions that can be used are the following :
 
 Moreover, you can define a custom variable inside a rule, but only with the operators IN and LIKE : 
 * myvar:(column.fullName IN foreignKeys.columns) will store the collection entry in the collection in the custom variable "myvar"
-* myvar:(column.shortName LIKE '(.*)_FK') will store the groups of the matching regular expression in the variable myvar. In this example, the matching part between parenthesis will be avaiable as "myvar.group1"
+* myvar:(column.shortName LIKE '(.*)_FK') will store the groups of the matching regular expression in the variable myvar. In this example, the matching part between parenthesis will be available as "myvar.group1"
 
 This custom variable will be usable inside the "comment" and "candidateFkToTable" properties, and inside the rule itself, like that for example : 
 
